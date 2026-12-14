@@ -41,18 +41,22 @@ Raíz (Hdd1:\ o Usb0:\)
 
 ## 3. Verificación de integridad (Linux)
 
-Antes de copiar el contenedor a la consola, puedes comprobar en una terminal Linux que el binario `GodStix` (`290,816` bytes) no haya sufrido corrupción ni alteraciones:
+Comprueba en una terminal Linux que tanto el paquete `.zip` del Release `v1.0` como el binario `GodStix` (`290,816` bytes) coincidan con sus sumas originales:
 
-* **SHA-256:**
-  ```text
-  5ac404c900cea69750c731491ffd90dce05e92b8941cf08252d0accf43ec5d64
+| Archivo | SHA-256 |
+| :--- | :--- |
+| `GodStix_Store_GOD_05AB81F0.zip` *(Release v1.0)* | `798afd35fd7ea82df077e69315a6677551795eef1e88b62f0c714d178206b691` |
+| `Content/0000000000000000/05AB81F0/00007000/GodStix` | `5ac404c900cea69750c731491ffd90dce05e92b8941cf08252d0accf43ec5d64` |
+
+* **Verificar el `.zip` descargado:**
+  ```bash
+  echo "798afd35fd7ea82df077e69315a6677551795eef1e88b62f0c714d178206b691  GodStix_Store_GOD_05AB81F0.zip" | sha256sum -c -
   ```
 
-* **Comprobación rápida desde la raíz del repositorio:**
+* **Verificar el binario extraído desde la raíz:**
   ```bash
   echo "5ac404c900cea69750c731491ffd90dce05e92b8941cf08252d0accf43ec5d64  Content/0000000000000000/05AB81F0/00007000/GodStix" | sha256sum -c -
   ```
-  *(Debe devolver: `Content/0000000000000000/05AB81F0/00007000/GodStix: La suma coincide` / `OK`).*
 
 ---
 
